@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101412">
+    <title>RUNLY - Your Running Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <h1 class="logo">RUNLY<span>.</span></h1>
+        <div class="profile-icon">R</div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <p class="eyebrow">YOUR RUNNING COMPANION</p>
+            <h2>Hola, runner 👋</h2>
+            <p class="subtitle">¿Preparado para tu próxima carrera?</p>
+        </section>
+
+        <section class="weekly-card">
+            <div class="card-heading">
+                <span>DISTANCIA ESTA SEMANA</span>
+                <span class="trend">↗ TU PROGRESO</span>
+            </div>
+
+            <div class="distance">
+                <strong>18.6</strong>
+                <span>KM</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+
+            <p class="goal-text">Objetivo semanal: 30 km</p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-icon">🏃</span>
+                <p>Entrenamientos</p>
+                <strong>3</strong>
+                <small>Esta semana</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">⏱️</span>
+                <p>Ritmo medio</p>
+                <strong>5:32</strong>
+                <small>Min / km</small>
+            </div>
+
+        </section>
+
+        <section class="run-section">
+            <p class="eyebrow">LET'S MOVE</p>
+            <h2>¿Salimos a correr?</h2>
+            <p class="subtitle">Cada kilómetro cuenta.</p>
+
+            <button id="startButton" class="start-button">
+                <span>▶</span> START RUN
+            </button>
+
+            <p id="runMessage" class="run-message">
+                Tu próxima aventura comienza aquí.
+            </p>
+        </section>
+
+        <section class="recent-section">
+            <div class="section-heading">
+                <h3>Actividad reciente</h3>
+                <span>PRÓXIMAMENTE</span>
+            </div>
+
+            <div class="empty-card">
+                <span>👟</span>
+                <p>Tus carreras aparecerán aquí.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        RUNLY <span>·</span> MADE FOR RUNNERS
+    </footer>
+
+  <script src="./app.js"></script>
+
+<section class="stats-section">
+    <h2>TUS ESTADÍSTICAS</h2>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span>📍 DISTANCIA</span>
+            <h3>0.00 km</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>⏱️ TIEMPO TOTAL</span>
+            <h3>00:00</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>⚡ RITMO MEDIO</span>
+            <h3>--:-- /km</h3>
+        </div>
+    </div>
+</section>
+
+<section class="weekly-section">
+    <h2>ACTIVIDAD SEMANAL</h2>
+
+    <div class="weekly-chart">
+        <div class="chart-day">
+            <div class="chart-bar" style="height: 20%"></div>
+            <span>L</span>
+        </div>
+
+        <div class="chart-day">
+            <div class="chart-bar" style="height: 45%"></div>
+            <span>M</span>
+        </div>
+
+        <div class="chart-day">
+            <div class="chart-bar" style="height: 30%"></div>
+            <span>X</span>
+        </div>
+
+        <div class="chart-day">
+            <div class="chart-bar" style="height: 70%"></div>
+            <span>J</span>
+        </div>
+
+        <div class="chart-day">
+            <div class="chart-bar" style="height: 35%"></div>
+            <span>V</span>
+        </div>
+
+        <div class="chart-day">
+            <div class="chart-bar" style="height: 90%"></div>
+            <span>S</span>
+        </div>
+
+        <div class="chart-day">
+            <div class="chart-bar" style="height: 15%"></div>
+            <span>D</span>
+        </div>
+    </div>
+
+    <p class="chart-caption">Tu actividad de los últimos 7 días</p>
+</section>
+
+<section id="correr" class="run-section">
+    <h2>RUNLY TRACKER</h2>
+    <p class="gps-status" id="gpsStatus">
+        GPS preparado. Esperando inicio.
+    </p>
+
+    <div class="run-main">
+        <span>DISTANCIA</span>
+        <h3 id="distance">0.00 km</h3>
+    </div>
+
+    <div class="run-details">
+        <div>
+            <span>TIEMPO</span>
+            <h3 id="timer">00:00:00</h3>
+        </div>
+
+        <div>
+            <span>RITMO</span>
+            <h3 id="pace">--:-- /km</h3>
+        </div>
+    </div>
+
+    <button id="gpsStart" class="start-button">
+        INICIAR CARRERA
+    </button>
+
+    <button id="gpsStop" class="stop-button" disabled>
+        FINALIZAR CARRERA
+    </button>
+</section>
+
+<nav class="bottom-nav">
+    <a href="#inicio" class="nav-item active">
+        <span>⌂</span>
+        <small>Inicio</small>
+    </a>
+
+    <a href="#correr" class="nav-item">
+        <span>🏃</span>
+        <small>Correr</small>
+    </a>
+
+    <a href="#progreso" class="nav-item">
+        <span>📊</span>
+        <small>Progreso</small>
+    </a>
+
+    <a href="#historial" class="nav-item">
+        <span>◷</span>
+        <small>Historial</small>
+    </a>
+
+    <a href="#perfil" class="nav-item">
+        <span>👤</span>
+        <small>Perfil</small>
+    </a>
+</nav>
+</body>
+</html>
