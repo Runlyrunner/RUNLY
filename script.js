@@ -134,5 +134,10 @@ function stopRun() {
 
 startButton.addEventListener("click", startRun);
 stopButton.addEventListener("click", stopRun);
-
-
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("RUNLY: aplicación preparada"))
+            .catch(error => console.error("Error de RUNLY:", error));
+    });
+}
