@@ -10,6 +10,14 @@
     <meta name="theme-color" content="#101412">
     <title>RUNLY - Your Running Companion</title>
     <link rel="stylesheet" href="style.css">
+    <!-- LEAFLET MAPAS -->
+
+<link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
 </head>
 
 <body>
@@ -201,7 +209,19 @@
             <h3 id="pace">--:-- /km</h3>
         </div>
     </div>
+<!-- MAPA GPS DEL RECORRIDO -->
 
+<div class="run-map-section">
+
+    <h3>TU RECORRIDO</h3>
+
+    <div id="runMap"></div>
+
+    <p class="map-caption">
+        Tu recorrido aparecerá aquí al iniciar la carrera.
+    </p>
+
+</div>
     <button id="gpsStart" class="start-button">
         INICIAR CARRERA
     </button>
@@ -220,6 +240,43 @@
     <div id="historyList">
         <p>Todavía no hay entrenamientos.</p>
     </div>
+</section>
+<!-- DETALLES DEL ENTRENAMIENTO -->
+
+<section id="detalle" class="history-section app-screen">
+
+    <button class="back-button"
+        onclick="showScreen('historial')">
+        ← VOLVER AL HISTORIAL
+    </button>
+
+    <h2>ENTRENAMIENTO</h2>
+
+    <p id="detailDate" class="history-subtitle"></p>
+
+    <div id="detailMap"></div>
+
+    <p id="detailMapMessage" class="map-caption"></p>
+
+    <div class="detail-distance">
+        <span>DISTANCIA TOTAL</span>
+        <h3 id="detailDistance">0.00 km</h3>
+    </div>
+
+    <div class="run-details">
+
+        <div>
+            <span>TIEMPO TOTAL</span>
+            <h3 id="detailTime">00:00:00</h3>
+        </div>
+
+        <div>
+            <span>RITMO MEDIO</span>
+            <h3 id="detailPace">--:-- /km</h3>
+        </div>
+
+    </div>
+
 </section>
 <section id="perfil" class="history-section app-screen">
     <h2>MI PERFIL</h2>

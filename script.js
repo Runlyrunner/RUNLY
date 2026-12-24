@@ -49,9 +49,22 @@ function updateTimer() {
 }
 
 function handlePosition(position) {
+
     const current = position.coords;
 
+    // Mostrar siempre la ubicación GPS
+    updateMapPosition(position);
+
+    // Filtrar posiciones poco precisas
+    if (current.accuracy > 25) {
+        gpsStatus.textContent = "Buscando señal GPS precisa...";
+        return;
+    }
+
+    gpsStatus.textContent = "GPS conectado. ¡A correr!";
+
     if (lastPosition) {
+
         const distance = calculateDistance(
             lastPosition.latitude,
             lastPosition.longitude,
@@ -59,14 +72,27 @@ function handlePosition(position) {
             current.longitude
         );
 
-        if (distance < 100) {
-            totalDistance += distance / 1000;
-        }
+        // Ignorar pequeños movimientos del GPS
+if (distance < 3) {
+    return;
+}
+
+// Recuperar la posición tras un salto GPS
+if (distance >= 100) {
+    lastPosition = current;
+    updateRoute(position, true);
+    return;
+}
+
+        totalDistance += distance / 1000;
     }
 
     lastPosition = current;
-    distanceDisplay.textContent = totalDistance.toFixed(2) + " km";
-    gpsStatus.textContent = "GPS conectado. ¡A correr!";
+
+    distanceDisplay.textContent =
+        totalDistance.toFixed(2) + " km";
+
+    updateRoute(position);
 }
 
 function handleGpsError(error) {
@@ -80,6 +106,7 @@ function handleGpsError(error) {
 }
 
 function startRun() {
+    resetRunMap();
     if (!navigator.geolocation) {
         gpsStatus.textContent = "Tu navegador no admite GPS.";
         return;
@@ -130,7 +157,8 @@ const run = {
     date: new Date().toISOString(),
     distance: totalDistance,
     duration: duration,
-    pace: totalDistance > 0 ? duration / totalDistance : null
+    pace: totalDistance > 0 ? duration / totalDistance : null,
+    route: [...routeCoordinates]
 };
 
 try {
@@ -231,6 +259,10 @@ function renderHistory() {
                     <strong>${formatRunPace(run.pace)}</strong>
                 </div>
             </div>
+            <button class="view-run-btn"
+    onclick="showRunDetails(${run.id})">
+    VER ENTRENAMIENTO →
+</button>
         </div>
     `).join("");
 }
@@ -261,7 +293,11 @@ function showScreen(screenId) {
     if (screenId === "historial") {
         renderHistory();
     }
-
+if (screenId === "correr") {
+    setTimeout(() => {
+        initializeRunMap();
+    }, 100);
+}
     window.scrollTo(0, 0);
 }
 
@@ -469,3 +505,254 @@ function updateLastRun() {
 }
 
 updateLastRun();
+/* MAPA GPS RUNLY */
+
+let runMap = null;
+let positionMarker = null;
+let accuracyCircle = null;
+let routeLine = null;
+let routeCoordinates = [];
+function initializeRunMap() {
+
+    if (typeof L === "undefined") return;
+
+    if (runMap) {
+        runMap.invalidateSize();
+        return;
+    }
+
+    runMap = L.map("runMap").setView(
+        [41.3874, 2.1686],
+        14
+    );
+
+    L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }
+    ).addTo(runMap);
+}
+/* UBICACIÓN REAL EN EL MAPA */
+
+function updateMapPosition(position) {
+
+    initializeRunMap();
+
+    if (!runMap) return;
+
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
+    const accuracy = position.coords.accuracy;
+
+    const coordinates = [latitude, longitude];
+
+    if (!positionMarker) {
+
+        positionMarker = L.circleMarker(coordinates, {
+            radius: 8,
+            color: "#FFFFFF",
+            weight: 3,
+            fillColor: "#4285F4",
+            fillOpacity: 1
+        }).addTo(runMap);
+
+        positionMarker.bindPopup("Tu ubicación");
+
+        runMap.setView(coordinates, 17);
+
+    } else {
+
+        positionMarker.setLatLng(coordinates);
+
+    }
+
+    if (!accuracyCircle) {
+
+        accuracyCircle = L.circle(coordinates, {
+            radius: accuracy,
+            color: "#4285F4",
+            weight: 1,
+            fillColor: "#4285F4",
+            fillOpacity: 0.15
+        }).addTo(runMap);
+
+    } else {
+
+        accuracyCircle.setLatLng(coordinates);
+        accuracyCircle.setRadius(accuracy);
+
+    }
+}
+/* DIBUJAR RECORRIDO GPS */
+
+function updateRoute(position, newSegment = false) {
+
+    const coordinates = [
+        position.coords.latitude,
+        position.coords.longitude
+    ];
+
+    if (newSegment || routeCoordinates.length === 0) {
+        routeCoordinates.push([]);
+    }
+
+    routeCoordinates[routeCoordinates.length - 1]
+        .push(coordinates);
+
+    if (!runMap) return;
+
+    if (!routeLine) {
+
+        routeLine = L.polyline(routeCoordinates, {
+            color: "#C6FF00",
+            weight: 5,
+            opacity: 1,
+            lineJoin: "round"
+        }).addTo(runMap);
+
+    } else {
+
+        routeLine.setLatLngs(routeCoordinates);
+
+    }
+
+    runMap.panTo(coordinates);
+}
+/* REINICIAR MAPA GPS */
+
+function resetRunMap() {
+
+    routeCoordinates = [];
+
+    if (runMap) {
+
+        if (routeLine) {
+            runMap.removeLayer(routeLine);
+        }
+
+        if (positionMarker) {
+            runMap.removeLayer(positionMarker);
+        }
+
+        if (accuracyCircle) {
+            runMap.removeLayer(accuracyCircle);
+        }
+
+    }
+
+    routeLine = null;
+    positionMarker = null;
+    accuracyCircle = null;
+}
+/* DETALLES DEL ENTRENAMIENTO */
+
+function showRunDetails(runId) {
+
+    const runs = JSON.parse(
+        localStorage.getItem("runlyRuns") || "[]"
+    );
+
+    const run = runs.find(r => r.id === runId);
+
+    if (!run) return;
+
+    document.getElementById("detailDate").textContent =
+        new Date(run.date).toLocaleDateString("es-ES");
+
+    document.getElementById("detailDistance").textContent =
+        run.distance.toFixed(2) + " km";
+
+    document.getElementById("detailTime").textContent =
+        formatRunTime(run.duration);
+
+    document.getElementById("detailPace").textContent =
+        formatRunPace(run.pace) + " /km";
+
+    document.getElementById("detailMapMessage").textContent =
+        "Visualización del recorrido pendiente.";
+
+    showScreen("detalle");
+    showSavedRoute(run);
+}
+/* MAPA DEL ENTRENAMIENTO GUARDADO */
+
+let detailMap = null;
+
+function showSavedRoute(run) {
+
+    const mapContainer = document.getElementById("detailMap");
+    const message = document.getElementById("detailMapMessage");
+
+    if (detailMap) {
+        detailMap.remove();
+        detailMap = null;
+    }
+
+    const route = Array.isArray(run.route) ? run.route : [];
+
+    // Compatibilidad con recorridos antiguos
+    const segments = typeof route[0]?.[0] === "number"
+        ? [route]
+        : route;
+
+    const points = segments.flat();
+
+    if (points.length < 2) {
+        mapContainer.style.display = "none";
+        message.textContent =
+            "Este entrenamiento no dispone de recorrido GPS.";
+        return;
+    }
+
+    if (typeof L === "undefined") {
+        mapContainer.style.display = "none";
+        message.textContent = "Mapa no disponible.";
+        return;
+    }
+
+    mapContainer.style.display = "block";
+    message.textContent = "Tu recorrido GPS";
+
+    detailMap = L.map("detailMap");
+
+    L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }
+    ).addTo(detailMap);
+
+    const savedRoute = L.polyline(segments, {
+        color: "#C6FF00",
+        weight: 5,
+        opacity: 1
+    }).addTo(detailMap);
+
+    // Marcador de inicio
+    L.circleMarker(points[0], {
+        radius: 8,
+        color: "#FFFFFF",
+        weight: 3,
+        fillColor: "#22C55E",
+        fillOpacity: 1
+    }).addTo(detailMap).bindPopup("Inicio de la carrera");
+
+    // Marcador de final
+    L.circleMarker(points[points.length - 1], {
+        radius: 8,
+        color: "#FFFFFF",
+        weight: 3,
+        fillColor: "#EF4444",
+        fillOpacity: 1
+    }).addTo(detailMap).bindPopup("Final de la carrera");
+
+    detailMap.invalidateSize();
+
+    detailMap.fitBounds(savedRoute.getBounds(), {
+        padding: [25, 25],
+        maxZoom: 17
+    });
+}
