@@ -34,12 +34,12 @@
             </div>
 
             <div class="distance">
-                <strong>18.6</strong>
+                <strong id="homeWeeklyDistance">0.00</strong>
                 <span>KM</span>
             </div>
 
             <div class="progress-track">
-                <div class="progress-fill"></div>
+                <div id="homeWeeklyProgress" class="progress-fill"></div>
             </div>
 
             <p class="goal-text">Objetivo semanal: 30 km</p>
@@ -50,14 +50,14 @@
             <div class="stat-card">
                 <span class="stat-icon">🏃</span>
                 <p>Entrenamientos</p>
-                <strong>3</strong>
+                <strong id="homeWeeklyRuns">0</strong>
                 <small>Esta semana</small>
             </div>
 
             <div class="stat-card">
                 <span class="stat-icon">⏱️</span>
                 <p>Ritmo medio</p>
-                <strong>5:32</strong>
+                <strong id="homeAveragePace">--:--</strong>
                 <small>Min / km</small>
             </div>
 
@@ -68,7 +68,8 @@
             <h2>¿Salimos a correr?</h2>
             <p class="subtitle">Cada kilómetro cuenta.</p>
 
-            <button id="startButton" class="start-button">
+            <button id="startButton" class="start-button"
+    onclick="showScreen('correr')">
                 <span>▶</span> START RUN
             </button>
 
@@ -88,7 +89,22 @@
                 <p>Tus carreras aparecerán aquí.</p>
             </div>
         </section>
+<!-- ÚLTIMO ENTRENAMIENTO -->
 
+<section class="last-run-section">
+
+    <h2>ÚLTIMO ENTRENAMIENTO</h2>
+
+    <div id="lastRunCard" class="last-run-card">
+        <p>Todavía no tienes entrenamientos.</p>
+    </div>
+
+    <button class="view-history-btn"
+        onclick="showScreen('historial')">
+        Ver historial completo →
+    </button>
+
+</section>
     </main>
 
     <footer>

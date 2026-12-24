@@ -140,6 +140,7 @@ try {
     renderHistory();
     updateStatistics();
     updateWeeklyChart();
+    updateLastRun();
     alert("¡Carrera guardada correctamente!");
 } catch (error) {
     alert("No se ha podido guardar la carrera.");
@@ -199,7 +200,16 @@ function renderHistory() {
 
     historyList.innerHTML = runs.reverse().map(run => `
         <div class="history-card">
-            <h3>🏃 Carrera</h3>
+            <div class="history-card-header">
+    <h3>🏃 Carrera</h3>
+
+    <button
+        class="delete-run-btn"
+        onclick="deleteRun(${run.id})"
+        aria-label="Eliminar entrenamiento">
+        🗑️
+    </button>
+</div>
 
             <p class="history-date">
                 ${new Date(run.date).toLocaleDateString("es-ES")}
@@ -299,6 +309,8 @@ function updateStatistics() {
 
     document.getElementById("averagePace").textContent =
         formatRunPace(averagePace) + " /km";
+        document.getElementById("homeAveragePace").textContent =
+    formatRunPace(averagePace);
 }
 
 updateStatistics();
@@ -361,6 +373,99 @@ function updateWeeklyChart() {
     document.getElementById("weeklySummary").textContent =
         weeklyRuns + " entrenamientos · " +
         activeDays.size + " días activos";
+        /* ACTUALIZAR PANTALLA DE INICIO */
+
+document.getElementById("homeWeeklyDistance").textContent =
+    weeklyDistance.toFixed(2);
+
+document.getElementById("homeWeeklyRuns").textContent =
+    weeklyRuns;
+
+const weeklyGoal = 30;
+
+const progressPercentage = Math.min(
+    (weeklyDistance / weeklyGoal) * 100,
+    100
+);
+
+document.getElementById("homeWeeklyProgress").style.width =
+    progressPercentage + "%";
 }
 
 updateWeeklyChart();
+/* ELIMINAR ENTRENAMIENTOS */
+
+function deleteRun(runId) {
+    const confirmed = confirm(
+        "¿Seguro que quieres eliminar este entrenamiento?"
+    );
+
+    if (!confirmed) return;
+
+    const runs = JSON.parse(
+        localStorage.getItem("runlyRuns") || "[]"
+    );
+
+    const updatedRuns = runs.filter(
+        run => run.id !== runId
+    );
+
+    localStorage.setItem(
+        "runlyRuns",
+        JSON.stringify(updatedRuns)
+    );
+
+    renderHistory();
+    updateStatistics();
+    updateWeeklyChart();
+    updateLastRun();
+}
+/* ÚLTIMO ENTRENAMIENTO */
+
+function updateLastRun() {
+    const card = document.getElementById("lastRunCard");
+
+    if (!card) return;
+
+    const runs = JSON.parse(
+        localStorage.getItem("runlyRuns") || "[]"
+    );
+
+    if (runs.length === 0) {
+        card.innerHTML = `
+            <p>Todavía no tienes entrenamientos.</p>
+            <p>¡Sal a correr y registra tu primera carrera!</p>
+        `;
+        return;
+    }
+
+    const lastRun = runs[runs.length - 1];
+
+    card.innerHTML = `
+        <div class="last-run-header">
+            <h3>🏃 Carrera</h3>
+            <span>
+                ${new Date(lastRun.date).toLocaleDateString("es-ES")}
+            </span>
+        </div>
+
+        <div class="last-run-distance">
+            <span>DISTANCIA</span>
+            <strong>${lastRun.distance.toFixed(2)} km</strong>
+        </div>
+
+        <div class="last-run-stats">
+            <div>
+                <span>TIEMPO</span>
+                <strong>${formatRunTime(lastRun.duration)}</strong>
+            </div>
+
+            <div>
+                <span>RITMO MEDIO</span>
+                <strong>${formatRunPace(lastRun.pace)} /km</strong>
+            </div>
+        </div>
+    `;
+}
+
+updateLastRun();
