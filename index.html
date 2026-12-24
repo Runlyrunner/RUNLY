@@ -19,7 +19,7 @@
         <div class="profile-icon">R</div>
     </header>
 
-    <main class="container">
+    <main id="inicio" class="container app-screen"></main>
 
         <section class="welcome">
             <p class="eyebrow">YOUR RUNNING COMPANION</p>
@@ -94,32 +94,36 @@
     <footer>
         RUNLY <span>·</span> MADE FOR RUNNERS
     </footer>
-
+<div id="progreso" class="app-screen">
 <section class="stats-section">
     <h2>TUS ESTADÍSTICAS</h2>
 
     <div class="stats-grid">
         <div class="stat-card">
             <span>📍 DISTANCIA</span>
-            <h3>0.00 km</h3>
+            <h3 id="totalDistance">0.00 km</h3>
         </div>
 
         <div class="stat-card">
             <span>⏱️ TIEMPO TOTAL</span>
-            <h3>00:00</h3>
+            <h3 id="totalTime">00:00</h3>
         </div>
 
         <div class="stat-card">
             <span>⚡ RITMO MEDIO</span>
-            <h3>--:-- /km</h3>
+            <h3 id="averagePace">--:-- /km</h3>
         </div>
     </div>
 </section>
 
 <section class="weekly-section">
     <h2>ACTIVIDAD SEMANAL</h2>
+<h3 id="weeklyDistance">0.00 km</h3>
 
-    <div class="weekly-chart">
+<p id="weeklySummary">
+    0 entrenamientos · 0 días activos
+</p>
+    <div id="weeklyChart" class="weekly-chart">
         <div class="chart-day">
             <div class="chart-bar" style="height: 20%"></div>
             <span>L</span>
@@ -156,10 +160,10 @@
         </div>
     </div>
 
-    <p class="chart-caption">Tu actividad de los últimos 7 días</p>
+    <p class="chart-caption">Tu actividad de lunes a domingo</p>
 </section>
-
-<section id="correr" class="run-section">
+</div>
+<section id="correr" class="run-section app-screen">
     <h2>RUNLY TRACKER</h2>
     <p class="gps-status" id="gpsStatus">
         GPS preparado. Esperando inicio.
@@ -190,7 +194,30 @@
         FINALIZAR CARRERA
     </button>
 </section>
+<section id="historial" class="history-section app-screen">
+    <h2>HISTORIAL DE ENTRENAMIENTOS</h2>
 
+    <p class="history-subtitle">
+        Todas tus carreras guardadas
+    </p>
+
+    <div id="historyList">
+        <p>Todavía no hay entrenamientos.</p>
+    </div>
+</section>
+<section id="perfil" class="history-section app-screen">
+    <h2>MI PERFIL</h2>
+
+    <div class="history-card">
+        <h3>👤 Runner</h3>
+        <p>Bienvenido a tu perfil de RUNLY.</p>
+    </div>
+
+    <div class="history-card">
+        <h3>🎯 Mis objetivos</h3>
+        <p>Próximamente podrás configurar tus objetivos.</p>
+    </div>
+</section>
 <nav class="bottom-nav">
     <a href="#inicio" class="nav-item active">
         <span>⌂</span>

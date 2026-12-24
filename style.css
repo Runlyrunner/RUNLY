@@ -487,3 +487,98 @@ body {
 .stop-button:disabled {
     opacity: 0.35;
 }
+/* HISTORIAL DE ENTRENAMIENTOS */
+
+.history-section {
+    margin: 30px 0;
+    padding: 20px 16px;
+    background: #101010;
+    color: white;
+}
+
+.history-section h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.history-subtitle {
+    color: #999999;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.history-card {
+    background: #191919;
+    border: 1px solid #292929;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.history-card h3 {
+    color: #C6FF00;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.history-date {
+    color: #999999;
+    font-size: 12px;
+}
+
+.history-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.history-stats div {
+    text-align: center;
+}
+
+.history-stats span {
+    color: #999999;
+    font-size: 10px;
+}
+
+.history-stats strong {
+    display: block;
+    color: white;
+    font-size: 17px;
+    margin-top: 8px;
+}
+
+.history-stats div:first-child strong {
+    color: #C6FF00;
+}
+/* RESUMEN SEMANAL */
+
+#weeklyDistance {
+    color: #C6FF00;
+    font-size: 36px;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+#weeklySummary {
+    color: #999999;
+    font-size: 13px;
+    background: transparent;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+#weeklyChart {
+    height: 180px;
+    padding: 20px 12px 15px;
+}
+
+#weeklyChart .chart-bar {
+    min-height: 0;
+    transition: height 0.4s ease;
+}
+
+#weeklyChart .chart-day span {
+    font-size: 12px;
+}
